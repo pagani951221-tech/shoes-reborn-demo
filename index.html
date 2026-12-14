@@ -159,7 +159,7 @@ if(!sessionStorage.getItem(k)&&!matchMedia('(prefers-reduced-motion: reduce)').m
     </div>
     <p class="status rise d3" aria-live="polite"><span class="dot" id="dot"></span><span id="statusText">查詢營業狀態中…</span></p>
   </div>
-  <figure class="hero-pic"><img src="img/brush.webp" width="1200" height="876" alt="一個人盤腿坐著，拿木頭鞋刷刷一隻白色鞋子的鞋底" fetchpriority="high"><span class="tag">示意圖</span></figure>
+  <figure class="hero-pic"><img src="img/kit.webp" width="1200" height="876" alt="白色球鞋、清潔劑、鞋刷和木頭鞋撐擺在白色桌面上" fetchpriority="high"><span class="tag">示意圖</span></figure>
 </div>
 
 <section id="menu" aria-labelledby="menuTitle">
@@ -199,9 +199,9 @@ if(!sessionStorage.getItem(k)&&!matchMedia('(prefers-reduced-motion: reduce)').m
 <section id="story" aria-labelledby="storyTitle">
   <div class="shead in-m"><h2 id="storyTitle" class="reveal">賦予心愛的鞋包一個全新的生命</h2></div>
   <div class="story">
-    <p class="yr reveal d1">5<small>週年（2026 年 12 月）</small></p>
+    <p class="yr reveal d1">2021<small>年創立</small></p>
     <ol class="reveal d2">
-      <li><b>創立於 2021 年</b>開店 4 年，累積上萬雙鞋的經驗（店家 IG 自我介紹），2026 年 12 月滿 5 週年。</li>
+      <li><b>創立於 2021 年</b>開店 4 年，累積上萬雙鞋的經驗（店家 IG 自我介紹）。</li>
       <li><b>乾淨也是一種穿搭</b>從帆布鞋、麂皮到真皮、精品、聯名鞋款，依髒污程度和材質報價。</li>
       <li><b>不只洗鞋</b>洗包、整染、鞋包維修、收藏封膜、皮件清潔保養，也對外開班教洗鞋技術，詳情問 LINE。</li>
     </ol>
@@ -264,7 +264,7 @@ if(!sessionStorage.getItem(k)&&!matchMedia('(prefers-reduced-motion: reduce)').m
   </nav>
   <div class="meta">
     <p>鞋獲新生 Shoes Reborn・臺中市南區五權南路 302 號（中興大學後門旁）・電話 <span class="num">0970-562-990</span>・11:00–21:00，週三公休</p>
-    <p class="credit">提案用示範網站，非店家官方網站。價目照店家 IG 的 2025 價目表和 Google 商家資訊，都是參考價；營業時間照 Google 地圖。照片是 Unsplash 的示意圖，不是店家實拍：刷鞋 Mahnoor Ikram、白鞋和鞋刷 Ervan M Wirawan、雕花鞋 Irene Kredenets、麂皮鞋 Anastasia Malysh（<a href="https://unsplash.com/license" target="_blank" rel="noopener">Unsplash 授權</a>）。</p>
+    <p class="credit">提案用示範網站，非店家官方網站。價目照店家 IG 的 2025 價目表和 Google 商家資訊，都是參考價；營業時間照 Google 地圖。照片是 Unsplash 的示意圖，不是店家實拍：白鞋和鞋刷 Ervan M Wirawan、雕花鞋 Irene Kredenets、麂皮鞋 Anastasia Malysh（<a href="https://unsplash.com/license" target="_blank" rel="noopener">Unsplash 授權</a>）。</p>
   </div>
 </footer>
 
@@ -335,6 +335,7 @@ board.innerHTML=html+'</div>';
 const picks=[...board.querySelectorAll('.pick')];
 
 let cur=0;
+const sideHome=side.parentNode;matchMedia('(max-width:860px)').addEventListener('change',e=>{if(!e.matches)sideHome.append(side)});
 function show(i,scroll){
   cur=i;const m=MENU[i],unit=CATS[m.cat].unit;
   picks.forEach((p,j)=>p.setAttribute('aria-pressed',j===i));
@@ -343,7 +344,8 @@ function show(i,scroll){
     (m.price==null?`<p>這項要看實際狀況，請傳照片到 LINE 私訊報價。</p><a class="btn hi" href="${LINE}" target="_blank" rel="noopener">傳 LINE 問價格</a>`:
       `<p>參考價 ${m.max?m.price+'–'+m.max:m.price} 元・每${unit}。實際依髒污程度、材質報價。</p><button class="btn hi" type="button" id="addBtn">加入送洗清單</button>`)+'</div>';
   if(!reduce){side.classList.remove('swap');void side.offsetWidth;side.classList.add('swap')}
-  if(scroll&&side.getBoundingClientRect().top<0) side.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
+  // 手機：說明卡搬到點的那一列下面，畫面不會跳回最上面；電腦版留在右邊
+  if(scroll){const r=picks[i].closest('.row')||picks[i];r.after(side);if(side.getBoundingClientRect().bottom>innerHeight-80)r.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})}else if(side.parentNode!==sideHome)sideHome.append(side);
 }
 board.addEventListener('click',e=>{
   const p=e.target.closest('.pick');if(p)show(+p.dataset.i,matchMedia('(max-width:860px)').matches);
