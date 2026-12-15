@@ -29,7 +29,7 @@
 {"@type":"Question","name":"營業時間？哪天休息？","acceptedAnswer":{"@type":"Answer","text":"11:00–21:00，每週三公休。臨時休假會在 IG／FB 公告。"}}]}]</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@900&family=LXGW+WenKai+TC:wght@700&display=swap" rel="stylesheet">
 <style>
 /* 鞋獲新生的店家顏色：店裡的湖水綠牆（調深讓白字對比過 4.5）、店標的黃，深炭灰價目板。風格在 style.css */
 :root{--brand:#0B6A66;--brand-d:#084B48;--hi:#F4C542;--sign-fg:#FFFFFF;--stamp:#0B6A66;--stamp-light:#F4C542}
@@ -135,9 +135,6 @@ if(!sessionStorage.getItem(k)&&!matchMedia('(prefers-reduced-motion: reduce)').m
   el.addEventListener('click',()=>{clearTimeout(end);done()});
 }}
 </script>
-<div class="ticker" role="region" aria-label="店家公告"><div class="tk">
-  <span>11:00–21:00・週三公休</span><span>台中滿 3 雙免費到府收送</span><span>加 LINE 好友領 9 折券</span><span>臨時休假會在 IG／FB 公告</span><span>價格依髒污程度、材質報價</span><span>送洗清單最晚選 <b data-last></b> 到店</span>
-</div></div>
 
 <header class="sign" id="top">
   <div class="bar">
@@ -199,7 +196,7 @@ if(!sessionStorage.getItem(k)&&!matchMedia('(prefers-reduced-motion: reduce)').m
 <section id="story" aria-labelledby="storyTitle">
   <div class="shead in-m"><h2 id="storyTitle" class="reveal">賦予心愛的鞋包一個全新的生命</h2></div>
   <div class="story">
-    <p class="yr reveal d1">2021<small>年創立</small></p>
+    <div class="route reveal d1"><p><b>2021</b><i>在台中創立</i></p><span class="line" aria-hidden="true"><span>4 年</span></span><p><b>上萬雙鞋</b><i>店家 IG 自我介紹的累積</i></p></div>
     <ol class="reveal d2">
       <li><b>創立於 2021 年</b>開店 4 年，累積上萬雙鞋的經驗（店家 IG 自我介紹）。</li>
       <li><b>乾淨也是一種穿搭</b>從帆布鞋、麂皮到真皮、精品、聯名鞋款，依髒污程度和材質報價。</li>
@@ -221,13 +218,13 @@ if(!sessionStorage.getItem(k)&&!matchMedia('(prefers-reduced-motion: reduce)').m
 <section id="faq" aria-labelledby="faqTitle">
   <div class="shead in-m"><h2 id="faqTitle" class="reveal">常見問題</h2></div>
   <div class="faq reveal d1">
-    <details><summary>怎麼送洗？</summary><p>到店送洗，或先傳 LINE（@159ndctf）、打電話（0970-562-990）問。網站的送洗清單可以先選好，按「複製清單」貼到 LINE 傳過去。</p></details>
-    <details><summary>價格怎麼算？</summary><p>價目表都是參考價，實際依髒污程度、材質、處理程序報價。帆布・網布・合成皮鞋款 250–350 元、麂皮鞋款 300–400 元、真皮・精品・聯名鞋款 350–450 元；洗包、整染、鞋包維修私訊報價。</p></details>
-    <details><summary>洗一雙要多久？</summary><p>依鞋況不同，送洗時直接問老闆。</p></details>
-    <details><summary>有到府收送嗎？</summary><p>台中滿 3 雙免費到府收送，請先傳 LINE 或打電話跟店家約。</p></details>
-    <details><summary>除了洗鞋還有什麼服務？</summary><p>洗包、整染、鞋包維修、收藏封膜、皮件清潔保養，也對外開班教洗鞋技術，詳情問 LINE。</p></details>
-    <details><summary>有優惠嗎？</summary><p>加 LINE 官方帳號 @159ndctf 好友，可以領 9 折券。</p></details>
-    <details><summary>營業時間？哪天休息？</summary><p>11:00–21:00，每週三公休。臨時休假會在 IG／FB 公告。網站的送洗清單最晚可以選 <span class="num" data-last></span> 到店。</p></details>
+    <div class="qa"><h3>怎麼送洗？</h3><p>到店送洗，或先傳 LINE（@159ndctf）、打電話（0970-562-990）問。網站的送洗清單可以先選好，按「複製清單」貼到 LINE 傳過去。</p></div>
+    <div class="qa"><h3>價格怎麼算？</h3><p>價目表都是參考價，實際依髒污程度、材質、處理程序報價。帆布・網布・合成皮鞋款 250–350 元、麂皮鞋款 300–400 元、真皮・精品・聯名鞋款 350–450 元；洗包、整染、鞋包維修私訊報價。</p></div>
+    <div class="qa"><h3>洗一雙要多久？</h3><p>依鞋況不同，送洗時直接問老闆。</p></div>
+    <div class="qa"><h3>有到府收送嗎？</h3><p>台中滿 3 雙免費到府收送，請先傳 LINE 或打電話跟店家約。</p></div>
+    <div class="qa"><h3>除了洗鞋還有什麼服務？</h3><p>洗包、整染、鞋包維修、收藏封膜、皮件清潔保養，也對外開班教洗鞋技術，詳情問 LINE。</p></div>
+    <div class="qa"><h3>有優惠嗎？</h3><p>加 LINE 官方帳號 @159ndctf 好友，可以領 9 折券。</p></div>
+    <div class="qa"><h3>營業時間？哪天休息？</h3><p>11:00–21:00，每週三公休。臨時休假會在 IG／FB 公告。網站的送洗清單最晚可以選 <span class="num" data-last></span> 到店。</p></div>
   </div>
 </section>
 
@@ -259,9 +256,7 @@ if(!sessionStorage.getItem(k)&&!matchMedia('(prefers-reduced-motion: reduce)').m
 
 <footer>
   <div class="big" aria-hidden="true">鞋獲新生</div>
-  <nav class="foot-nav" aria-label="頁尾選單">
-    <a href="#menu">價目表</a><a href="#order">送洗清單</a><a href="#story">店家故事</a><a href="#group">到府收送</a><a href="#faq">常見問題</a><a href="#visit">時間地點</a><a href="tel:0970562990">打電話 0970-562-990</a><a href="https://lin.ee/YtqCaqN" target="_blank" rel="noopener">LINE @159ndctf</a><a href="https://www.instagram.com/shoes.reb/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/shoes.reborn2022/" target="_blank" rel="noopener">Facebook</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%E9%9E%8B%E7%8D%B2%E6%96%B0%E7%94%9FShoes+Reborn+%E5%8F%B0%E4%B8%AD%E5%B8%82%E5%8D%97%E5%8D%80%E4%BA%94%E6%AC%8A%E5%8D%97%E8%B7%AF302%E8%99%9F" target="_blank" rel="noopener">Google 地圖導航</a><a href="#top">回到最上面 ↑</a>
-  </nav>
+  <nav class="foot-nav" aria-label="頁尾選單"><a href="#menu">價目表</a><a href="#visit">時間地點</a><a href="tel:0970562990">打電話 0970-562-990</a><a href="https://lin.ee/YtqCaqN" target="_blank" rel="noopener">LINE @159ndctf</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%E9%9E%8B%E7%8D%B2%E6%96%B0%E7%94%9FShoes+Reborn+%E5%8F%B0%E4%B8%AD%E5%B8%82%E5%8D%97%E5%8D%80%E4%BA%94%E6%AC%8A%E5%8D%97%E8%B7%AF302%E8%99%9F" target="_blank" rel="noopener">Google 地圖導航</a></nav>
   <div class="meta">
     <p>鞋獲新生 Shoes Reborn・臺中市南區五權南路 302 號（中興大學後門旁）・電話 <span class="num">0970-562-990</span>・11:00–21:00，週三公休</p>
     <p class="credit">提案用示範網站，非店家官方網站。價目照店家 IG 的 2025 價目表和 Google 商家資訊，都是參考價；營業時間照 Google 地圖。照片是 Unsplash 的示意圖，不是店家實拍：白鞋和鞋刷 Ervan M Wirawan、雕花鞋 Irene Kredenets、麂皮鞋 Anastasia Malysh（<a href="https://unsplash.com/license" target="_blank" rel="noopener">Unsplash 授權</a>）。</p>
@@ -292,7 +287,6 @@ const DAYS=['日','一','二','三','四','五','六'];
 const SLOTS=[[660,1260]];
 const STEP=30; // 拿鞋到店時間每 30 分一格
 const fmt=m=>String(m/60|0).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
-{const tk=document.querySelector('.ticker .tk');tk.insertAdjacentHTML('beforeend',[...tk.children].map(c=>c.outerHTML.replace('<span','<span aria-hidden="true"')).join(''))}
 // 清單最晚可選＝打烊前 30 分（和拿鞋到店時間選單同一個規則）
 document.querySelectorAll('[data-last]').forEach(el=>el.textContent=SLOTS.map(([,e])=>fmt(e-STEP)).join('、'));
 console.assert(document.querySelector('.last b').textContent==='20:30','清單最晚應是 20:30');
