@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="zh-Hant-TW" data-intro="img/own/avatar.jpg"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex, nofollow"><meta name="color-scheme" content="only light">
 <title>鞋獲新生 Shoes Reborn｜台中南區洗鞋洗包（送洗單風格）</title>
 <link rel="icon" href="img/icon-48.png" sizes="48x48">
@@ -23,16 +23,43 @@ header{display:flex;align-items:center;gap:20px;padding-top:14px;padding-bottom:
 header b{font-size:19px;margin-right:auto}
 header a{white-space:nowrap;font-weight:700;padding:10px 0;text-underline-offset:6px}
 
-.top{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(24px,5vw,72px);align-items:start;padding-top:clamp(12px,3vw,36px);padding-bottom:clamp(48px,7vw,96px)}
-h1{font-size:clamp(40px,5vw,68px);line-height:1.2;font-weight:900}
-.lead{margin-top:16px;max-width:24em}
-.how{list-style:none;margin-top:28px;border-top:1px solid var(--line)}
+/* 首屏：「先填好送洗單。」寫到整版寬，送洗單疊上來壓住第二行的尾巴，角落蓋一個紅色「滿 3 雙」章。往下捲時大字往上退、變淡，單子不動（要在上面加減） */
+.top{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(12px,2vw,28px);padding-top:clamp(12px,3vw,36px);padding-bottom:clamp(48px,7vw,96px)}
+.left{display:contents}
+h1{grid-column:1/-1;grid-row:1;font-size:clamp(60px,10.4vw,150px);line-height:1.08;font-weight:900;letter-spacing:.02em}
+.lead,.from,.how,.left figure{grid-column:1/6}
+.lead{grid-row:2;margin-top:clamp(20px,3vw,40px);max-width:24em}
+.from{grid-row:3;margin-top:18px;display:flex;align-items:baseline;gap:10px;font-size:15px;color:var(--soft)}
+.from b{font-size:clamp(28px,2.6vw,36px);font-weight:600;color:var(--ink);line-height:1.2}
+.from b i{font-style:normal}
+.from b small{font-family:"Noto Sans TC",sans-serif;font-size:14px;font-weight:500;color:var(--soft);margin-left:3px}
+.how{grid-row:4;list-style:none;margin-top:24px;border-top:1px solid var(--line)}
 .how li{display:grid;grid-template-columns:5.2em 1fr;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);font-size:16px}
 .how b{font-size:17px}
 .how span{color:var(--soft)}
-.left figure{margin-top:28px}
-.left figure img{width:100%;border-radius:6px}
+.left figure{grid-row:5;margin-top:28px}
+.left .fr{border-radius:6px;aspect-ratio:378/150}
+.left .fr img{width:100%;height:100%;object-fit:cover}
 .left figcaption{font-size:14px;color:var(--soft);margin-top:6px}
+.ticket{grid-column:6/13;grid-row:2/7;align-self:start;position:relative;z-index:1;margin-top:clamp(-72px,-4.6vw,-24px)}
+.stamp{position:absolute;right:clamp(14px,2vw,28px);top:clamp(-50px,-3.4vw,-34px);z-index:2;width:clamp(104px,9vw,128px);aspect-ratio:1;border:3px solid var(--red);border-radius:50%;display:grid;place-content:center;text-align:center;color:var(--red);font-size:14px;line-height:1.35;font-weight:700;rotate:-12deg;background:rgba(251,252,253,.88);box-shadow:inset 0 0 0 4px rgba(251,252,253,.9),inset 0 0 0 5px var(--red)}
+.stamp b{display:block;font-size:clamp(20px,1.8vw,24px);font-weight:900;letter-spacing:.04em}
+@media (prefers-reduced-motion:no-preference){
+  .ticket{animation:print 1.15s cubic-bezier(.16,1,.3,1) .05s both}
+  .stamp{animation:thump .4s cubic-bezier(.3,1.4,.5,1) .85s both}
+}
+@media (min-width:901px){.ticket .th{padding-right:clamp(150px,13vw,190px)}}
+@keyframes print{from{opacity:0;transform:translateY(70px)}}
+@keyframes thump{from{opacity:0;scale:1.5}}
+@supports (animation-timeline:view()){
+  @media (prefers-reduced-motion:no-preference){
+    h1{view-timeline:--h block}
+    h1 .lx-line{animation:linear both;animation-timeline:--h;animation-range:exit 0% exit 100%}
+    h1 .lx-line:first-child{animation-name:up1}h1 .lx-line:last-child{animation-name:up2}
+  }
+}
+@keyframes up1{to{transform:translateY(-30%);opacity:.2}}
+@keyframes up2{to{transform:translate(-5vw,-12%);opacity:.35}}
 
 /* 單子 */
 .ticket{background:var(--paper);border-radius:4px;box-shadow:0 1px 0 var(--line),0 20px 40px -28px rgba(20,40,80,.45)}
@@ -76,9 +103,11 @@ footer a.map{display:inline-block;padding:10px 0;font-weight:700;color:var(--ink
 
 @media (max-width:900px){
   .top{display:flex;flex-direction:column;gap:0}
-  .left{display:contents}
   header b span{display:none}
-  .ticket{order:1;margin-top:24px}
+  h1{font-size:18vw}
+  .from{margin-top:10px}
+  .ticket{order:1;margin-top:56px}
+  .stamp{right:12px;top:-44px;width:96px;font-size:13px}
   .how{order:2;margin-top:32px}
   .left figure{display:none}
   .th{flex-direction:column;align-items:start;gap:4px}
@@ -94,24 +123,27 @@ footer a.map{display:inline-block;padding:10px 0;font-weight:700;color:var(--ink
   .sum .go .btn{padding:0 8px;white-space:nowrap}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+html .lx-intro img{border-radius:50%;width:min(160px,36vw)}
 </style></head><body>
 <header class="wrap"><b>鞋獲新生<span> Shoes Reborn</span></b><a class="mono" href="tel:0970562990">0970-562-990</a></header>
 
 <main>
 <div class="wrap top">
   <div class="left">
-    <h1>先填好<br>送洗單。</h1>
+    <h1 data-lines>先填好<br>送洗單。</h1>
     <p class="lead">選要洗幾雙、加購哪些，合計馬上算好；按「複製清單」貼到 LINE 傳給店家，或拿鞋直接到店。</p>
+    <p class="from">洗鞋每雙<b class="mono"><i data-count>250</i><small>元起</small></b></p>
     <ol class="how">
       <li><b>到店送洗</b><span>臺中市南區五權南路 302 號，中興大學後門旁。11:00–21:00，每週三公休。</span></li>
       <li><b>先問 LINE</b><span>@159ndctf，加好友可以領 9 折券。洗包、整染、鞋包維修傳照片私訊報價。</span></li>
       <li><b>到府收送</b><span>台中滿 3 雙免費，傳 LINE 或打電話約時間和地點。</span></li>
     </ol>
-    <figure><img src="img/own/brush.webp" width="378" height="150" alt="戴白手套的手用鬃毛刷刷一雙黑色皮革樂福鞋" loading="lazy"><figcaption>店家 IG 上的皮鞋清潔</figcaption></figure>
+    <figure><div class="fr" data-par><img src="img/own/brush.webp" width="378" height="150" alt="戴白手套的手用鬃毛刷刷一雙黑色皮革樂福鞋" loading="lazy"></div><figcaption>店家 IG 上的皮鞋清潔</figcaption></figure>
   </div>
 
   <section class="ticket" aria-labelledby="tt">
-    <div class="th"><h2 id="tt">送洗單</h2><p>鞋獲新生 Shoes Reborn<br>LINE @159ndctf・<span class="mono">0970-562-990</span></p></div>
+    <p class="stamp" aria-hidden="true">台中<b>滿 3 雙</b>免費收送</p>
+    <div class="th"><h2 id="tt" data-lines>送洗單</h2><p>鞋獲新生 Shoes Reborn<br>LINE @159ndctf・<span class="mono">0970-562-990</span></p></div>
     <div class="body" id="list"></div>
     <div class="sum" aria-live="polite">
       <div class="row"><span id="ct">還沒選</span><b class="mono" id="total">$0<small>起</small></b></div>
@@ -123,9 +155,9 @@ footer a.map{display:inline-block;padding:10px 0;font-weight:700;color:var(--ink
 </div>
 
 <section class="wrap info" id="where" aria-label="時間地點">
-  <div><h2>營業時間</h2><p class="mono">11:00–21:00</p><p>每週三公休，臨時休假會在 IG／FB 公告</p></div>
-  <div><h2>地址</h2><p>臺中市南區五權南路 302 號（中興大學後門旁）</p><a href="https://www.google.com/maps/search/?api=1&amp;query=%E9%9E%8B%E7%8D%B2%E6%96%B0%E7%94%9FShoes+Reborn+%E5%8F%B0%E4%B8%AD%E5%B8%82%E5%8D%97%E5%8D%80%E4%BA%94%E6%AC%8A%E5%8D%97%E8%B7%AF302%E8%99%9F">Google 地圖導航</a></div>
-  <div><h2>不只洗鞋</h2><p>洗包、整染、鞋包維修、收藏封膜、皮件清潔保養，也對外開班教洗鞋技術。</p></div>
+  <div><h2 data-lines>營業時間</h2><p class="mono">11:00–21:00</p><p>每週三公休，臨時休假會在 IG／FB 公告</p></div>
+  <div><h2 data-lines>地址</h2><p>臺中市南區五權南路 302 號（中興大學後門旁）</p><a href="https://www.google.com/maps/search/?api=1&amp;query=%E9%9E%8B%E7%8D%B2%E6%96%B0%E7%94%9FShoes+Reborn+%E5%8F%B0%E4%B8%AD%E5%B8%82%E5%8D%97%E5%8D%80%E4%BA%94%E6%AC%8A%E5%8D%97%E8%B7%AF302%E8%99%9F">Google 地圖導航</a></div>
+  <div><h2 data-lines>不只洗鞋</h2><p>洗包、整染、鞋包維修、收藏封膜、皮件清潔保養，也對外開班教洗鞋技術。</p></div>
 </section>
 </main>
 
@@ -135,6 +167,7 @@ footer a.map{display:inline-block;padding:10px 0;font-weight:700;color:var(--ink
 
 <script src="menu.js"></script>
 <script src="switch.js"></script>
+<script src="lux.js"></script>
 <script>
 {
   const qty=MENU.map(()=>0),u=m=>CATS[m.cat].unit;

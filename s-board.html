@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="zh-Hant-TW" data-intro="img/own/avatar.jpg"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex, nofollow"><meta name="color-scheme" content="only light">
 <title>鞋獲新生 Shoes Reborn｜台中南區洗鞋洗包（價目板風格）</title>
 <link rel="icon" href="img/icon-48.png" sizes="48x48">
@@ -26,9 +26,48 @@ aside{position:sticky;top:20px}
 
 .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:clamp(24px,4vw,56px);align-items:start;padding-top:clamp(8px,2vw,24px);padding-bottom:clamp(48px,7vw,96px)}
 
+/* 首屏：整塊價目板放大成招牌，「鞋 獲 新 生」字距拉開到整塊板子寬，拿在手上的鞋從板子右下角疊上來；往下捲時字距再拉開、鞋推近 */
+.hero{padding-top:clamp(4px,1vw,12px);padding-bottom:clamp(28px,4vw,48px)}
+.slab{position:relative;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(10px,2vw,28px);background:var(--board);color:var(--on);border-radius:28px;padding:clamp(22px,3.4vw,44px) clamp(20px,4vw,56px) clamp(26px,4vw,52px);overflow:hidden}
+.slab .meta{grid-column:1/-1;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:15px;color:var(--dim);letter-spacing:.12em;border-bottom:1px solid #4A5155;padding-bottom:12px}
+.slab h1{grid-column:1/-1;grid-row:2;position:relative;z-index:2;font:900 clamp(54px,11.4vw,172px)/1.1 "Noto Serif TC",serif;letter-spacing:.42em;margin-right:-.42em;text-align:center;margin-top:clamp(18px,3vw,40px)}
+.slab .slogan{grid-column:1/-1;grid-row:3;position:relative;z-index:2;display:flex;align-items:center;gap:16px;justify-content:center;margin-top:8px;color:var(--dim);font-size:16px;letter-spacing:.3em}
+.slab .slogan::before,.slab .slogan::after{content:"";height:1px;width:clamp(28px,8vw,90px);background:#5B6266}
+.slab .shoe{grid-column:9/12;grid-row:2/6;align-self:start;margin-top:clamp(60px,8vw,120px);position:relative;z-index:1}
+.slab .fr{border-radius:16px;aspect-ratio:360/520;box-shadow:0 30px 60px -30px rgba(0,0,0,.8)}
+.slab .fr img{width:100%;height:100%;object-fit:cover}
+.slab figcaption{font-size:14px;color:var(--dim);margin-top:8px}
+.slab .lead{grid-column:1/8;grid-row:4;margin-top:clamp(28px,4vw,56px);position:relative;z-index:2}
+.slab .lead>p{color:var(--on);max-width:28em}
+.hp{display:flex;gap:clamp(18px,3vw,44px);margin-top:20px;padding-top:16px;border-top:1px dashed #6B7276}
+.hp span{display:block;font-size:14px;color:var(--dim)}
+.hp b{font:700 clamp(30px,3vw,44px)/1.1 "Noto Sans TC",sans-serif;color:var(--yel);font-variant-numeric:tabular-nums;white-space:nowrap}
+.hp b i{font-style:normal}
+.hp b small{font-size:14px;font-weight:500;color:var(--dim);margin-left:3px}
+.slab .acts{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin-top:24px}
+.slab .btn{background:var(--yel);color:var(--board)}
+@media (hover:hover){.slab .btn:hover{background:#F7D978}}
+.slab .acts a.tel{color:var(--on);font-weight:700;padding:10px 0;text-underline-offset:6px}
+@media (prefers-reduced-motion:no-preference){
+  .slab{animation:slab-in 1s cubic-bezier(.16,1,.3,1) both}
+  .slab .shoe{animation:settle 1.2s cubic-bezier(.16,1,.3,1) .1s both}
+}
+@keyframes slab-in{from{opacity:0;transform:scale(.985)}}
+@keyframes settle{from{opacity:0;transform:translateY(60px) rotate(2deg)}}
+@supports (animation-timeline:view()){
+  @media (prefers-reduced-motion:no-preference){
+    .hero{view-timeline:--hero block}
+    .slab h1{animation:spread linear both;animation-timeline:--hero;animation-range:exit 0% exit 100%}
+    .slab .fr{animation:push linear both;animation-timeline:--hero;animation-range:exit 0% exit 100%}
+  }
+}
+@keyframes spread{to{letter-spacing:.62em;margin-right:-.62em;opacity:.45}}
+@media (max-width:900px){@keyframes spread{to{letter-spacing:.36em;margin-right:-.36em;opacity:.45}}}
+@keyframes push{to{transform:translateY(-10%) scale(1.06)}}
+
 /* 板子 */
 .board{background:var(--board);color:var(--on);border-radius:28px;padding:clamp(26px,4.4vw,60px) clamp(20px,4.4vw,64px) clamp(22px,3.6vw,48px)}
-.board h1{font:900 clamp(38px,5vw,64px)/1.2 "Noto Serif TC",serif;letter-spacing:.42em;text-align:center;margin-right:-.42em}
+.board .bt{font:900 clamp(30px,3.6vw,46px)/1.3 "Noto Serif TC",serif;letter-spacing:.42em;text-align:center;margin-right:-.42em}
 .board .slogan{display:flex;align-items:center;gap:16px;margin-top:14px;color:var(--dim);font-size:16px;letter-spacing:.3em;justify-content:center}
 .board .slogan::before,.board .slogan::after{content:"";height:1px;width:clamp(28px,8vw,90px);background:#5B6266}
 .grp{margin-top:clamp(28px,4vw,44px)}
@@ -80,12 +119,20 @@ footer a.map{display:inline-block;padding:10px 0;font-weight:700;color:var(--ink
   aside .intro{margin-top:0}
   aside dl,aside .btn{grid-column:1/-1}
   .row{flex-wrap:wrap;gap:4px 12px}
+  .slab{border-radius:20px}
+  .slab h1{font-size:15vw;letter-spacing:.22em;margin-right:-.22em}
+  .slab .shoe{grid-column:3/11;grid-row:4;margin-top:28px}
+  .slab .fr{aspect-ratio:4/5}
+  .slab .lead{grid-column:1/-1;grid-row:5}
+  .slab .meta span+span{display:none}
+  .hp{gap:16px}
   .row .n{flex-basis:100%}
   .also{grid-template-columns:1fr}
   .cart{left:10px;right:10px;translate:none;justify-content:space-between}
   .cart[hidden]{translate:0 20px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+html .lx-intro img{border-radius:50%;width:min(160px,36vw)}
 </style></head><body>
 <header class="wrap">
   <img src="img/own/avatar.jpg" width="150" height="150" alt="鞋獲新生 Shoes Reborn 店標">
@@ -94,18 +141,35 @@ footer a.map{display:inline-block;padding:10px 0;font-weight:700;color:var(--ink
 </header>
 
 <main>
-<div class="wrap top">
-  <section class="board" aria-labelledby="t">
-    <h1 id="t">鞋獲新生</h1>
+<section class="wrap hero" aria-labelledby="t">
+  <div class="slab">
+    <p class="meta"><span>台中南區・中興大學後門旁</span><span class="num">11:00–21:00・週三公休</span></p>
+    <h1 id="t" data-lines>鞋獲新生</h1>
     <p class="slogan">乾淨也是一種穿搭</p>
+    <figure class="shoe"><div class="fr" data-par><img src="img/own/nb.webp" width="360" height="580" alt="戴黑手套的手拿著一隻鞋底發黃的灰色慢跑鞋，背後是店裡的 SHOES REBORN 金字" fetchpriority="high"></div><figcaption>送來的慢跑鞋，洗之前</figcaption></figure>
+    <div class="lead">
+      <p>2021 年在台中開的洗鞋洗包店。加 LINE 好友 @159ndctf 可以領 9 折券。</p>
+      <div class="hp">
+        <div><span>帆布・網布</span><b><i data-count>250</i><small>元起</small></b></div>
+        <div><span>麂皮</span><b><i data-count>300</i><small>元起</small></b></div>
+        <div><span>真皮・精品</span><b><i data-count>350</i><small>元起</small></b></div>
+      </div>
+      <div class="acts"><a class="btn" href="#list">看整張價目</a><a class="tel num" href="tel:0970562990">0970-562-990</a></div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap top">
+  <section class="board" aria-labelledby="bt">
+    <h2 class="bt" id="bt" data-lines>價目</h2>
     <div id="list"></div>
     <p class="plus">價目都是參考價，照店家 IG 的 2025 價目表和 Google 商家資訊；實際依髒污程度、材質、處理程序報價。</p>
     <a class="three" href="https://lin.ee/YtqCaqN">台中滿<b class="num">3</b>雙免費到府收送</a>
   </section>
 
   <aside>
-    <figure><img src="img/own/nb.webp" width="360" height="580" alt="戴黑手套的手拿著一隻鞋底發黃的灰色慢跑鞋，背後是店裡的 SHOES REBORN 金字" fetchpriority="high"><figcaption>送來的慢跑鞋，洗之前</figcaption></figure>
-    <p class="intro">2021 年在台中開的洗鞋洗包店。加 LINE 好友 @159ndctf 可以領 9 折券。</p>
+    <figure><img src="img/own/af1.webp" width="360" height="470" alt="戴黑手套的手拿著一隻有髒污的白色球鞋，背景是店裡的 SHOES REBORN 金字" loading="lazy"><figcaption>送來的白鞋，洗之前</figcaption></figure>
+    <p class="intro">洗包、整染、鞋包維修傳照片到 LINE 私訊報價。</p>
     <dl>
       <div><dt>營業</dt><dd class="num">11:00–21:00<br>每週三公休</dd></div>
       <div><dt>地址</dt><dd>臺中市南區五權南路 302 號</dd></div>
@@ -116,8 +180,8 @@ footer a.map{display:inline-block;padding:10px 0;font-weight:700;color:var(--ink
 </div>
 
 <section class="wrap also">
-  <div><h2>滿 3 雙，約到府收送</h2><p>家裡、宿舍、辦公室一次有好幾雙要洗，傳 LINE 或打電話跟店家約收送時間和地點。台中地區免費。</p></div>
-  <div><h2>不只洗鞋</h2><p>洗包、整染、鞋包維修、收藏封膜、皮件清潔保養，也對外開班教洗鞋技術。臨時休假會在 IG／FB 公告。</p></div>
+  <div><h2 data-lines>滿 3 雙，約到府收送</h2><p>家裡、宿舍、辦公室一次有好幾雙要洗，傳 LINE 或打電話跟店家約收送時間和地點。台中地區免費。</p></div>
+  <div><h2 data-lines>不只洗鞋</h2><p>洗包、整染、鞋包維修、收藏封膜、皮件清潔保養，也對外開班教洗鞋技術。臨時休假會在 IG／FB 公告。</p></div>
 </section>
 </main>
 
@@ -129,6 +193,7 @@ footer a.map{display:inline-block;padding:10px 0;font-weight:700;color:var(--ink
 
 <script src="menu.js"></script>
 <script src="switch.js"></script>
+<script src="lux.js"></script>
 <script>
 {
   const sub={'洗鞋':'依髒污程度／材質／處理程序報價','加購・修復':'每雙','包包・維修':'每個'};

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="zh-Hant-TW" data-intro="img/own/avatar.jpg"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex, nofollow"><meta name="color-scheme" content="only light">
 <title>鞋獲新生 Shoes Reborn｜台中南區洗鞋洗包（洗前後風格）</title>
 <link rel="icon" href="img/icon-48.png" sizes="48x48">
@@ -25,19 +25,40 @@ header nav{display:flex;gap:24px}
 header nav a{text-decoration:none;padding:10px 0}
 @media (hover:hover){header nav a:hover{text-decoration:underline;text-underline-offset:6px}}
 
-/* 首屏：大字＋店家那張清潔前／清潔後 */
-.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,5vw,72px);align-items:center;padding-top:clamp(16px,3vw,40px);padding-bottom:clamp(48px,7vw,88px)}
-h1{font-size:clamp(40px,5.4vw,76px);line-height:1.22;font-weight:900}
-h1 span{display:block}
-h1 span+span{color:var(--och)}
-.intro{margin-top:20px;max-width:26em;text-wrap:pretty}
-.acts{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin-top:26px}
-.acts .tel{font-weight:700;text-underline-offset:6px;padding:10px 0}
-.pair{background:var(--paper);border-radius:18px;padding:clamp(14px,2vw,22px);box-shadow:0 1px 2px rgba(60,45,10,.06),0 18px 40px -24px rgba(60,45,10,.3)}
-.pair img{width:100%;border-radius:10px}
-.pair .lb{display:grid;grid-template-columns:1fr 1fr;margin-top:12px;font-weight:700}
+/* 首屏：「洗之前，洗之後。」放到整版寬，第二行往右錯開；店家那張清潔前／清潔後疊在兩行之間。往下捲時「洗之前」往左退、變淡，「洗之後」留著 */
+.hero{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(12px,2vw,28px);padding-top:clamp(20px,3vw,40px);padding-bottom:clamp(48px,7vw,88px);overflow:hidden}
+.hero .where{grid-column:1/-1;font-size:15px;color:var(--soft);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:12px}
+h1{grid-column:1/-1;grid-row:2;font-size:clamp(64px,10.8vw,156px);line-height:1.08;font-weight:900;color:var(--och);margin-top:clamp(16px,2.4vw,32px);letter-spacing:.02em}
+h1::first-line{color:var(--ink)}
+h1 .lx-line:last-child{padding-left:calc(33.3% + .04em)}
+.pair{grid-column:1/5;grid-row:2;align-self:end;position:relative;z-index:1;margin-bottom:clamp(-60px,-3vw,-20px);background:var(--paper);border-radius:14px;padding:clamp(10px,1.2vw,14px);box-shadow:0 1px 2px rgba(60,45,10,.06),0 24px 50px -26px rgba(60,45,10,.4)}
+.pair img{width:100%;border-radius:8px}
+.pair .lb{display:grid;grid-template-columns:1fr 1fr;margin-top:10px;font-weight:700;font-size:16px}
 .pair .lb span:last-child{text-align:right;color:var(--och)}
-.pair p{font-size:14px;color:var(--soft);margin-top:4px}
+.pair p{font-size:14px;color:var(--soft);margin-top:2px}
+.hero .copy{grid-column:5/9;grid-row:3;margin-top:clamp(32px,4vw,56px)}
+.intro{max-width:26em;text-wrap:pretty}
+.acts{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin-top:24px}
+.acts .tel{font-weight:700;text-underline-offset:6px;padding:10px 0}
+.from{grid-column:10/13;grid-row:3;margin-top:clamp(32px,4vw,56px);border-top:2px solid var(--ink)}
+.from div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.from span{font-size:15px;color:var(--soft)}
+.from b{font-size:clamp(26px,2.4vw,34px);font-weight:900;line-height:1.2;font-variant-numeric:tabular-nums;white-space:nowrap}
+.from b i{font-style:normal}
+.from b small{font-size:14px;font-weight:500;color:var(--soft);margin-left:3px}
+@media (prefers-reduced-motion:no-preference){.pair{animation:settle 1.2s cubic-bezier(.16,1,.3,1) .15s both}}
+@keyframes settle{from{opacity:0;transform:translateY(40px) rotate(-1.5deg)}}
+@supports (animation-timeline:view()){
+  @media (prefers-reduced-motion:no-preference){
+    .hero{view-timeline:--hero block}
+    h1 .lx-line{animation:linear both;animation-timeline:--hero;animation-range:exit 0% exit 100%}
+    h1 .lx-line:first-child{animation-name:back}h1 .lx-line:last-child{animation-name:stay}
+    .pair{animation:settle 1.2s cubic-bezier(.16,1,.3,1) .15s both,push linear both;animation-timeline:auto,--hero;animation-range:normal,exit 0% exit 100%}
+  }
+}
+@keyframes back{to{transform:translateX(-10vw);opacity:.18}}
+@keyframes stay{to{transform:translateX(3vw)}}
+@keyframes push{to{transform:translateY(-14%) scale(1.05)}}
 
 /* 送來的時候 */
 .came{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.3fr);gap:clamp(12px,2vw,24px);align-items:end;padding-bottom:clamp(56px,8vw,104px)}
@@ -90,7 +111,10 @@ footer a.map{display:inline-block;padding:10px 0;font-weight:700;color:var(--ink
 
 @media (max-width:900px){
   header nav,header .name span{display:none}
-  .hero{grid-template-columns:1fr}
+  h1{font-size:18.6vw;line-height:1.12}
+  h1 .lx-line:last-child{padding-left:12vw}
+  .pair{grid-column:1/-1;grid-row:3;margin:20px 0 0}
+  .hero .copy,.from{grid-column:1/-1;grid-row:auto;margin-top:28px}
   .came{grid-template-columns:1fr 1fr}
   .came div{grid-column:1/-1;grid-row:1;padding:0}
   .cols{grid-template-columns:1fr}
@@ -108,6 +132,7 @@ footer a.map{display:inline-block;padding:10px 0;font-weight:700;color:var(--ink
   .cart[hidden]{translate:0 20px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+html .lx-intro img{border-radius:50%;width:min(160px,36vw)}
 </style></head><body>
 <header class="wrap">
   <a class="name" href="#top">鞋獲新生<span>Shoes Reborn・洗鞋＆洗包</span></a>
@@ -116,28 +141,34 @@ footer a.map{display:inline-block;padding:10px 0;font-weight:700;color:var(--ink
 </header>
 
 <main id="top">
-<section class="wrap hero">
-  <div>
-    <h1><span>洗之前，</span><span>洗之後。</span></h1>
-    <p class="intro">台中南區五權南路的洗鞋洗包店，中興大學後門旁。帆布、麂皮、真皮精品鞋款都洗，依髒污程度和材質報價。加 LINE 好友可以領 9 折券。</p>
-    <div class="acts"><a class="btn" href="#price">看洗一雙多少錢</a><a class="tel num" href="tel:0970562990">0970-562-990</a></div>
-  </div>
+<section class="wrap hero" aria-labelledby="h1">
+  <p class="where"><span>台中南區・五權南路 302 號・中興大學後門旁</span><span class="num">11:00–21:00・週三公休</span></p>
+  <h1 id="h1" data-lines>洗之前，<br>洗之後。</h1>
   <figure class="pair">
     <img src="img/own/ba.webp" width="424" height="154" alt="同款白色皮革球鞋，左邊一雙鞋面皺、鞋底發黃，右邊一雙洗好後全白" fetchpriority="high">
     <figcaption class="lb"><span>清潔前</span><span>清潔後</span></figcaption>
     <p>店家 IG 貼過的洗前洗後</p>
   </figure>
+  <div class="copy">
+    <p class="intro">台中南區五權南路的洗鞋洗包店，中興大學後門旁。帆布、麂皮、真皮精品鞋款都洗，依髒污程度和材質報價。加 LINE 好友可以領 9 折券。</p>
+    <div class="acts"><a class="btn" href="#price">看洗一雙多少錢</a><a class="tel num" href="tel:0970562990">0970-562-990</a></div>
+  </div>
+  <div class="from">
+    <div><span>帆布・網布</span><b><i data-count>250</i><small>元起</small></b></div>
+    <div><span>麂皮</span><b><i data-count>300</i><small>元起</small></b></div>
+    <div><span>真皮・精品</span><b><i data-count>350</i><small>元起</small></b></div>
+  </div>
 </section>
 
-<section class="wrap came" aria-labelledby="ct2">
+<section class="wrap came" aria-labelledby="ct2" data-zoom-group>
   <figure><img src="img/own/af1.webp" width="360" height="470" alt="戴黑手套的手拿著一隻有髒污的白色球鞋，背景是店裡的 SHOES REBORN 金字" loading="lazy"><figcaption>白色皮革球鞋</figcaption></figure>
   <figure><img src="img/own/nb.webp" width="360" height="580" alt="戴黑手套的手拿著一隻鞋底發黃的灰色慢跑鞋" loading="lazy"><figcaption>鞋底發黃的慢跑鞋</figcaption></figure>
-  <div><h2 id="ct2">送來的時候，<br>長這樣。</h2><p>店家 IG 上的洗前照，背後是店裡那面 SHOES REBORN 金字牆。不只球鞋，洗包、整染、鞋包維修、收藏封膜、皮件清潔保養也做。</p></div>
+  <div><h2 id="ct2" data-lines>送來的時候，<br>長這樣。</h2><p>店家 IG 上的洗前照，背後是店裡那面 SHOES REBORN 金字牆。不只球鞋，洗包、整染、鞋包維修、收藏封膜、皮件清潔保養也做。</p></div>
 </section>
 
 <section class="price" id="price" aria-labelledby="pt">
   <div class="wrap">
-    <h2 id="pt">洗一雙多少錢</h2>
+    <h2 id="pt" data-lines>洗一雙多少錢</h2>
     <p class="note">照店家 IG 的 2025 價目表和 Google 商家資訊，都是參考價，實際依髒污程度、材質、處理程序報價。</p>
     <div class="cols" id="shoes"></div>
     <p class="sub">加購・修復，包包</p>
@@ -147,7 +178,7 @@ footer a.map{display:inline-block;padding:10px 0;font-weight:700;color:var(--ink
 
 <section class="wrap three" id="pickup">
   <div class="big num">3</div>
-  <div><h2>滿 3 雙，台中免費到府收送</h2><p>家裡、宿舍、辦公室一次有好幾雙要洗，傳 LINE 或打電話跟店家約收送時間和地點。</p></div>
+  <div><h2 data-lines>滿 3 雙，台中免費到府收送</h2><p>家裡、宿舍、辦公室一次有好幾雙要洗，傳 LINE 或打電話跟店家約收送時間和地點。</p></div>
   <a class="btn" href="https://lin.ee/YtqCaqN">傳 LINE 約收送</a>
 </section>
 
@@ -166,6 +197,7 @@ footer a.map{display:inline-block;padding:10px 0;font-weight:700;color:var(--ink
 
 <script src="menu.js"></script>
 <script src="switch.js"></script>
+<script src="lux.js"></script>
 <script>
 {
   const u=m=>CATS[m.cat].unit,btn=(m,i)=>`<button class="pick" type="button" data-i="${i}" aria-pressed="false" data-u="加一${u(m)}">加一${u(m)}</button>`;
