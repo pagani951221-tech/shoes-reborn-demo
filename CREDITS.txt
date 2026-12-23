@@ -1,0 +1,3 @@
+刷鞋畫面：自己用 Blender 算的示意圖（原始檔 high-ticket-10/_src/blender/shoes.py），材質 Poly Haven CC0。
+店家照片：m/af1、nb、owner 取自店家 Instagram（同 shoes-reborn-demo/img/own）。
+字型：Chocolate Classical Sans、Noto Sans TC（SIL OFL，Google Fonts）。
