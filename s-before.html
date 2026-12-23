@@ -38,7 +38,7 @@ header nav a{text-decoration:none;padding:10px 0}
 .hero .where{grid-column:1/-1;font-size:15px;color:var(--soft);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:12px}
 h1{grid-column:1/-1;grid-row:2;font-size:clamp(64px,10.8vw,156px);line-height:1.08;font-weight:900;color:var(--och);margin-top:clamp(16px,2.4vw,32px);letter-spacing:.02em}
 h1::first-line{color:var(--ink)}
-h1 .lx-line:last-child{padding-left:calc(33.3% + .04em)}
+h1 .lx-line:last-child,h1>.in{padding-left:calc(33.3% + .04em)}
 .pair{grid-column:1/5;grid-row:2;align-self:end;position:relative;z-index:1;margin-bottom:clamp(-60px,-3vw,-20px);background:var(--paper);border-radius:14px;padding:clamp(10px,1.2vw,14px);box-shadow:0 1px 2px rgba(60,45,10,.06),0 24px 50px -26px rgba(60,45,10,.4)}
 .pair img{width:100%;border-radius:8px}
 .pair .lb{display:grid;grid-template-columns:1fr 1fr;margin-top:10px;font-weight:700;font-size:16px}
@@ -117,10 +117,12 @@ footer a.map{display:inline-block;padding:10px 0;font-weight:700;color:var(--ink
 .cart[hidden]{display:flex;opacity:0;translate:-50% 20px;pointer-events:none}
 .cart .btn{flex:none;white-space:nowrap;min-height:44px;background:var(--sole);color:var(--ink)}
 
+/* 平板橫放：照片卡往下放，不蓋住「洗之前」 */
+@media (min-width:901px) and (max-width:1365px){.pair{margin-bottom:-72px}}
 @media (max-width:900px){
   header nav,header .name span{display:none}
   h1{font-size:18.6vw;line-height:1.12}
-  h1 .lx-line:last-child{padding-left:12vw}
+  h1 .lx-line:last-child,h1>.in{padding-left:12vw}
   .pair{grid-column:1/-1;grid-row:3;margin:20px 0 0}
   .hero .copy,.from{grid-column:1/-1;grid-row:auto;margin-top:28px}
   .came{grid-template-columns:1fr 1fr}
@@ -151,7 +153,7 @@ html .lx-intro img{border-radius:50%;width:min(160px,36vw)}
 <main id="top">
 <section class="wrap hero" aria-labelledby="h1">
   <p class="where"><span>台中南區・五權南路 302 號・中興大學後門旁</span><span class="num">11:00–21:00・週三公休</span></p>
-  <h1 id="h1" data-lines>洗之前，<br>洗之後。</h1>
+  <h1 id="h1" data-lines>洗之前，<br><span class="in">洗之後。</span></h1>
   <figure class="pair">
     <img src="img/own/ba.webp" width="424" height="154" alt="同款白色皮革球鞋，左邊一雙鞋面皺、鞋底發黃，右邊一雙洗好後全白" fetchpriority="high">
     <figcaption class="lb"><span>清潔前</span><span>清潔後</span></figcaption>

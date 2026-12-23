@@ -77,13 +77,7 @@ html[data-style="fresh"] footer .big{background:linear-gradient(100deg,var(--bra
 .foot-nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid color-mix(in srgb,currentColor 55%,transparent);font-weight:700;text-decoration:none}
 @media (hover:hover){.foot-nav a:hover{text-decoration:underline;text-underline-offset:5px;border-color:currentColor}}
 /* 店家故事 */
-.story{display:grid;grid-template-columns:5fr 7fr;gap:var(--m);margin:0 var(--m);align-items:center}
-.story .yr{font:900 clamp(96px,16vw,220px)/.9 var(--head);color:var(--brand)}
-.story .yr small{display:block;font:700 clamp(20px,2vw,28px)/1.3 var(--body);color:var(--ink);margin-top:12px}
-.story ol{list-style:none;display:grid;gap:12px;counter-reset:s}
-.story li{background:var(--paper);padding:18px 20px 18px 64px;border-radius:var(--r);position:relative;counter-increment:s}
-.story li::before{content:counter(s);position:absolute;left:20px;top:16px;width:30px;height:30px;border-radius:50%;background:var(--hi);color:var(--ink);font-weight:700;display:grid;place-items:center}
-.story li b{display:block;font-size:19px}
+.story{margin:0 var(--m)}
 /* 到府收送 */
 .group{margin:0 var(--m);background:var(--ink);color:#F1EEEA;border-radius:var(--r);padding:clamp(28px,4vw,56px);display:grid;grid-template-columns:1fr auto;gap:24px 48px;align-items:center}
 .group h3{font-size:clamp(26px,3vw,40px);color:var(--hi)}
@@ -113,6 +107,27 @@ html[data-style="fresh"] footer .big{background:linear-gradient(100deg,var(--bra
 @keyframes spark{from{opacity:0;transform:scale(0) rotate(-60deg)}}
 .intro p{font:900 clamp(24px,5vw,40px)/1.2 var(--head);letter-spacing:.04em;min-height:1.2em}
 @media (prefers-reduced-motion:reduce){.ticker .tk{animation:none;flex-wrap:wrap;white-space:normal}.ticker [aria-hidden]{display:none}.intro{display:none}}
+/* 檢查後補的，四個舊首頁一樣。style.css 現在的新頁面也在用，所以改在這裡 */
+.nb,.group p a{white-space:nowrap}
+.group p a,.tips a{padding:10px 2px;margin:0 -2px}
+p,li{text-wrap-style:pretty}
+.nm,.pick>span,.cat small{text-wrap-style:balance}
+.cat small{word-break:keep-all;overflow-wrap:anywhere}
+html[data-style="cafe"] :is(.story,.tips) li{box-shadow:none}
+html:is([data-style="sign"],[data-style="chalk"],[data-style="fresh"]) .bar{opacity:1}
+html:is([data-style="sign"],[data-style="chalk"],[data-style="fresh"]) .bar>:not(.btn){opacity:.9}
+html[data-style="fresh"] .sign{position:relative;z-index:1}
+html[data-style="cafe"] .below::before{right:max(0px,calc(var(--m) - 4vw))}
+html[data-style="chalk"] .story li:nth-child(n){background:none;transform:none}
+@media (min-width:761px){footer{padding-bottom:96px}.route{margin-top:24px}}
+html[data-style="sign"] .rows .row+.row{border-top:1px solid var(--tone)}
+html[data-style="cafe"] .rows .row+.row{border-top:1px solid rgba(30,26,23,.06)}
+@media (max-width:760px){
+  .callbar{left:0;right:0;bottom:0;padding:8px 12px max(8px,env(safe-area-inset-bottom));background:var(--bg);box-shadow:0 -8px 20px -12px rgba(20,20,20,.35)}
+  .route .line{margin-top:52px}
+  html[data-style="cafe"] .group{margin:0 12px;border-radius:6px}
+}
+@media (max-width:380px){.styler{padding:6px 4px}.styler button{padding:0 10px}}
 </style>
 <script>{const s=new URLSearchParams(location.search).get('style');if(s&&/^[a-z]+$/.test(s))document.documentElement.dataset.style=s}</script>
 </head>
@@ -138,7 +153,7 @@ if(!sessionStorage.getItem(k)&&!matchMedia('(prefers-reduced-motion: reduce)').m
 
 <header class="sign" id="top">
   <div class="bar">
-    <span>台中南區・五權南路 302 號・中興大學後門旁</span>
+    <span>台中南區・五權南路 302&nbsp;號・<span class="nb">中興大學後門旁</span></span>
     <nav aria-label="主選單"><a href="#menu">價目表</a><a href="#group">到府收送</a><a href="#faq">常見問題</a><a href="#visit">時間地點</a><a href="tel:0970562990">0970-562-990</a></nav>
     <a class="btn hi order-btn" href="#order">送洗清單<span class="num cnt" hidden></span></a>
   </div>
@@ -196,9 +211,9 @@ if(!sessionStorage.getItem(k)&&!matchMedia('(prefers-reduced-motion: reduce)').m
 <section id="story" aria-labelledby="storyTitle">
   <div class="shead in-m"><h2 id="storyTitle" class="reveal">賦予心愛的鞋包一個全新的生命</h2></div>
   <div class="story">
-    <div class="route reveal d1"><p><b>2021</b><i>在台中創立</i></p><span class="line" aria-hidden="true"><span>4 年</span></span><p><b>上萬雙鞋</b><i>店家 IG 自我介紹的累積</i></p></div>
+    <div class="route reveal d1"><p><b>2021</b><i>在台中創立</i></p><span class="line" aria-hidden="true"><span>實體店面 4 年</span></span><p><b>上萬雙鞋</b><i>店家 IG 自我介紹的累積</i></p></div>
     <ol class="reveal d2">
-      <li><b>創立於 2021 年</b>開店 4 年，累積上萬雙鞋的經驗（店家 IG 自我介紹）。</li>
+      <li><b>創立於 2021 年</b>實體店面 4 年，累積上萬雙鞋的經驗（店家 IG 自我介紹）。</li>
       <li><b>乾淨也是一種穿搭</b>從帆布鞋、麂皮到真皮、精品、聯名鞋款，依髒污程度和材質報價。</li>
       <li><b>不只洗鞋</b>洗包、整染、鞋包維修、收藏封膜、皮件清潔保養，也對外開班教洗鞋技術，詳情問 LINE。</li>
     </ol>
@@ -209,7 +224,7 @@ if(!sessionStorage.getItem(k)&&!matchMedia('(prefers-reduced-motion: reduce)').m
   <div class="group reveal">
     <div>
       <h3 id="groupTitle">滿 3 雙，台中免費到府收送</h3>
-      <p>家裡、宿舍、辦公室一次有好幾雙要洗？台中地區滿 3 雙可以免費到府收送。收送時間和地點，請先傳 LINE（@159ndctf）或打電話（<a href="tel:0970562990">0970-562-990</a>）跟店家約。</p>
+      <p>家裡、宿舍、辦公室一次有好幾雙要洗，台中地區滿 3 雙可以免費到府收送。收送時間和地點，請先傳 LINE（@159ndctf）或打電話（<a href="tel:0970562990">0970-562-990</a>）跟店家約。</p>
     </div>
     <a class="btn hi" href="https://lin.ee/YtqCaqN" target="_blank" rel="noopener">傳 LINE 約收送</a>
   </div>
@@ -218,7 +233,7 @@ if(!sessionStorage.getItem(k)&&!matchMedia('(prefers-reduced-motion: reduce)').m
 <section id="faq" aria-labelledby="faqTitle">
   <div class="shead in-m"><h2 id="faqTitle" class="reveal">常見問題</h2></div>
   <div class="faq reveal d1">
-    <div class="qa"><h3>怎麼送洗？</h3><p>到店送洗，或先傳 LINE（@159ndctf）、打電話（0970-562-990）問。網站的送洗清單可以先選好，按「複製清單」貼到 LINE 傳過去。</p></div>
+    <div class="qa"><h3>怎麼送洗？</h3><p>到店送洗，或先傳 LINE（@159ndctf）、打電話（<span class="nb">0970-562-990</span>）問。網站的送洗清單可以先選好，按「複製清單」貼到 LINE 傳過去。</p></div>
     <div class="qa"><h3>價格怎麼算？</h3><p>價目表都是參考價，實際依髒污程度、材質、處理程序報價。帆布・網布・合成皮鞋款 250–350 元、麂皮鞋款 300–400 元、真皮・精品・聯名鞋款 350–450 元；洗包、整染、鞋包維修私訊報價。</p></div>
     <div class="qa"><h3>洗一雙要多久？</h3><p>依鞋況不同，送洗時直接問老闆。</p></div>
     <div class="qa"><h3>有到府收送嗎？</h3><p>台中滿 3 雙免費到府收送，請先傳 LINE 或打電話跟店家約。</p></div>
@@ -241,7 +256,7 @@ if(!sessionStorage.getItem(k)&&!matchMedia('(prefers-reduced-motion: reduce)').m
       <p class="addr">臺中市南區<br>五權南路 302 號</p>
       <ul class="tips">
         <li>中興大學後門旁</li>
-        <li>每週三公休；臨時休假會在 <a href="https://www.instagram.com/shoes.reb/" target="_blank" rel="noopener">IG</a>／<a href="https://www.facebook.com/shoes.reborn2022/" target="_blank" rel="noopener">FB</a> 公告</li>
+        <li>每週三公休；臨時休假會在 <a href="https://www.instagram.com/shoes.reb/" target="_blank" rel="noopener">Instagram</a>／<a href="https://www.facebook.com/shoes.reborn2022/" target="_blank" rel="noopener">Facebook</a> 公告</li>
         <li>加 LINE 好友 @159ndctf 領 9 折券</li>
       </ul>
       <div class="acts">
@@ -329,6 +344,7 @@ board.innerHTML=html+'</div>';
 const picks=[...board.querySelectorAll('.pick')];
 
 let cur=0;
+const stick=()=>{side.style.top=Math.min(84,innerHeight-side.offsetHeight-76)+'px'};addEventListener('resize',stick); // 說明卡比螢幕高時，往下滑要看得到最下面的按鈕
 const sideHome=side.parentNode;matchMedia('(max-width:860px)').addEventListener('change',e=>{if(!e.matches)sideHome.append(side)});
 function show(i,scroll){
   cur=i;const m=MENU[i],unit=CATS[m.cat].unit;
@@ -339,6 +355,7 @@ function show(i,scroll){
       `<p>參考價 ${m.max?m.price+'–'+m.max:m.price} 元・每${unit}。實際依髒污程度、材質報價。</p><button class="btn hi" type="button" id="addBtn">加入送洗清單</button>`)+'</div>';
   if(!reduce){side.classList.remove('swap');void side.offsetWidth;side.classList.add('swap')}
   // 手機：說明卡搬到點的那一列下面，畫面不會跳回最上面；電腦版留在右邊
+  stick();
   if(scroll){const r=picks[i].closest('.row')||picks[i];r.after(side);if(side.getBoundingClientRect().bottom>innerHeight-80)r.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})}else if(side.parentNode!==sideHome)sideHome.append(side);
 }
 board.addEventListener('click',e=>{
@@ -425,7 +442,7 @@ document.getElementById('copy').addEventListener('click',async()=>{
 });
 render();
 
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'9999px 0px -12% 0px'});
 document.querySelectorAll('.reveal').forEach(el=>reduce?el.classList.add('in'):io.observe(el));
 }
 </script>
