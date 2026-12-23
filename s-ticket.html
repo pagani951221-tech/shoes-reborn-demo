@@ -20,14 +20,14 @@
 body{background:var(--bg);color:var(--ink);font:17px/1.8 "Noto Sans TC",system-ui,sans-serif;letter-spacing:.02em;text-autospace:normal}
 img{display:block;max-width:100%;height:auto}
 a{color:inherit}
-.wrap{max-width:1200px;margin:0 auto;padding:0 var(--m)}
+.wrap{max-width:1200px;margin:0 auto;padding-inline:var(--m)}
 .mono{font-family:"IBM Plex Mono","Noto Sans TC",monospace;font-variant-numeric:tabular-nums;letter-spacing:0}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border-radius:6px;background:var(--ink);color:#fff;font:700 16px "Noto Sans TC",sans-serif;text-decoration:none;border:0;cursor:pointer;transition:background-color 150ms}
 @media (hover:hover){.btn:hover{background:#2B4068}}
 .btn.line{background:var(--paper);color:var(--ink);border:1px solid var(--ink)}
 @media (hover:hover){.btn.line:hover{background:var(--tint)}}
 
-header{display:flex;align-items:center;gap:20px;padding-top:14px;padding-bottom:14px}
+header{display:flex;align-items:center;gap:20px;padding-block:clamp(10px,1.2vw,14px)}
 header b{font-size:19px;margin-right:auto}
 header a{white-space:nowrap;font-weight:700;padding:10px 0;text-underline-offset:6px}
 
@@ -115,7 +115,7 @@ footer a.map{display:inline-block;padding:10px 0;font-weight:700;color:var(--ink
   h1{font-size:18vw}
   .from{margin-top:10px}
   .ticket{order:1;margin-top:56px}
-  .stamp{right:12px;top:-44px;width:96px;font-size:13px}
+  .stamp{right:12px;top:-92px;width:96px;font-size:13px}
   .how{order:2;margin-top:32px}
   .left figure{display:none}
   .th{flex-direction:column;align-items:start;gap:4px}

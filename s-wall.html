@@ -40,13 +40,13 @@
 body{background:var(--bg);color:var(--ink);font:17px/1.8 "Noto Sans TC",system-ui,sans-serif;letter-spacing:.02em;text-autospace:normal}
 img{display:block;max-width:100%;height:auto}
 a{color:inherit}
-.wrap{max-width:1280px;margin:0 auto;padding:0 var(--m)}
+.wrap{max-width:1280px;margin:0 auto;padding-inline:var(--m)}
 .num{font-variant-numeric:tabular-nums}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:4px;background:var(--teal);color:#fff;font-weight:700;text-decoration:none;border:0;cursor:pointer;font-size:16px;transition:background-color 150ms}
 @media (hover:hover){.btn:hover{background:var(--teal-d)}}
 .btn:active{transform:scale(.98)}
 
-header{display:flex;align-items:center;gap:28px;padding-top:12px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+header{display:flex;align-items:center;gap:28px;padding-block:clamp(10px,1.2vw,12px);border-bottom:1px solid var(--line)}
 header img{width:84px;mix-blend-mode:multiply;margin-right:auto}
 header nav{display:flex;gap:26px}
 header nav a{text-decoration:none;padding:10px 0}
@@ -135,7 +135,7 @@ footer b{color:var(--ink)}
 
 .cart{position:fixed;left:50%;bottom:16px;translate:-50% 0;display:flex;align-items:center;gap:16px;padding:8px 8px 8px 20px;background:var(--ink);color:#fff;border-radius:6px;box-shadow:0 10px 30px -12px rgba(0,0,0,.5);transition:opacity 200ms,translate 200ms}
 .cart[hidden]{display:flex;opacity:0;translate:-50% 20px;pointer-events:none}
-.cart .btn{min-height:44px;background:#fff;color:var(--ink)}
+.cart .btn{flex:none;white-space:nowrap;min-height:44px;background:#fff;color:var(--ink)}
 
 @media (max-width:860px){
   header nav{display:none}
